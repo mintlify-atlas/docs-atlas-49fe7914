@@ -1,80 +1,341 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Run your first Node.js migration in minutes with step-by-step instructions
 ---
 
-## Get started in three steps
+## Before you begin
 
-Get your documentation site running locally and make your first customization.
+<Warning>
+  **Critical:** Codemods modify source code directly. Always commit your work before running any migration to ensure you can review and revert changes if needed.
+</Warning>
 
-### Step 1: Set up your local environment
+Make sure you have:
+- Node.js installed (version 18 or higher recommended)
+- A Node.js project with code you want to migrate
+- Git initialized in your project directory
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+## Your first migration
+
+Let's walk through running a codemod to migrate deprecated `util.log()` calls to the modern `console.log()` equivalent.
+
+<Steps>
+  <Step title="Commit your current work">
+    Before running any codemod, ensure all your changes are committed to git:
+
+    ```bash
+    git status
+    git add .
+    git commit -m "Save work before migration"
+    ```
+
+    This allows you to easily review the changes made by the codemod and revert if necessary.
+  </Step>
+
+  <Step title="Run the codemod from the registry">
+    Navigate to your project directory and run the migration using the Codemod CLI:
+
+    ```bash
+    cd /path/to/your-project
+    npx codemod @nodejs/util-log-to-console-log
+    ```
+
+    The codemod will:
+    - Scan your project for JavaScript and TypeScript files
+    - Find all `util.log()` calls
+    - Transform them to `console.log()` with timestamps
+    - Remove unused imports
+
+    <Accordion title="Example output">
+      ```
+      ✓ Found 8 files to transform
+      ✓ Analyzing import statements
+      ✓ Transforming util.log() calls
+      ✓ Cleaning up unused imports
+      
+      Successfully migrated 8 files!
+      
+      Changes:
+        - Modified: src/logger.js
+        - Modified: src/utils/debug.js
+        - Modified: lib/handlers.js
+        ...
+      ```
+    </Accordion>
+  </Step>
+
+  <Step title="Review the changes">
+    Use git to see exactly what changed:
+
+    ```bash
+    git diff
+    ```
+
+    You'll see transformations like:
+
+    <CodeGroup>
+    ```javascript Before
+    const util = require('node:util');
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    util.log('Application started');
+    util.log('Processing request');
+    ```
 
-### Step 2: Deploy your changes
+    ```javascript After
+    console.log(new Date().toLocaleString(), 'Application started');
+    console.log(new Date().toLocaleString(), 'Processing request');
+    ```
+    </CodeGroup>
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+  <Step title="Test your application">
+    Run your tests to ensure everything still works correctly:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    ```bash
+    npm test
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    If you have integration or end-to-end tests, run those as well to verify the migration didn't introduce any issues.
+  </Step>
 
-### Step 3: Go live
+  <Step title="Commit the migration">
+    Once you've verified the changes work correctly, commit them:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+    ```bash
+    git add .
+    git commit -m "Migrate util.log() to console.log()"
+    ```
+  </Step>
+</Steps>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  The codemod automatically handles different import styles, including CommonJS `require()`, ES module `import`, destructured imports, and namespace imports.
 </Note>
+
+## Running other migrations
+
+The process is the same for any migration recipe. Just replace the recipe name:
+
+<CodeGroup>
+```bash Util.is* methods
+npx codemod @nodejs/util-is
+```
+
+```bash Buffer APIs
+npx codemod @nodejs/buffer-atob-btoa
+```
+
+```bash Import assertions to attributes
+npx codemod @nodejs/import-assertions-to-attributes
+```
+
+```bash Crypto FIPS
+npx codemod @nodejs/crypto-fips-to-getFips
+```
+
+```bash File system rmdir
+npx codemod @nodejs/rmdir
+```
+</CodeGroup>
+
+## Interactive mode
+
+By default, the Codemod CLI runs in interactive mode, allowing you to:
+- Preview changes before applying them
+- Select which files to transform
+- Skip certain transformations
+
+To run in non-interactive mode (apply all changes automatically):
+
+```bash
+npx codemod @nodejs/<recipe> --no-interactive
+```
+
+<Warning>
+  Use `--no-interactive` mode with caution, especially on large codebases. Always review changes after running.
+</Warning>
+
+## Targeting specific files
+
+You can target specific files or directories:
+
+```bash
+# Target a specific directory
+npx codemod @nodejs/util-is --target=src/
+
+# Target specific files
+npx codemod @nodejs/util-is --target=src/logger.js,src/utils/
+```
+
+## Common migration scenarios
+
+<AccordionGroup>
+  <Accordion title="Migrating deprecated util.is* methods">
+    Replace all 15 deprecated `util.is*()` methods with modern alternatives:
+
+    ```bash
+    npx codemod @nodejs/util-is
+    ```
+
+    This handles:
+    - `util.isArray()` → `Array.isArray()`
+    - `util.isBoolean()` → `typeof value === 'boolean'`
+    - `util.isBuffer()` → `Buffer.isBuffer()`
+    - And 12 more methods
+
+    See the [util.is* recipe documentation](/recipes/util-is) for details.
+  </Accordion>
+
+  <Accordion title="Updating import assertions to attributes">
+    Convert import assertions (`assert` syntax) to the standardized import attributes (`with` syntax):
+
+    ```bash
+    npx codemod @nodejs/import-assertions-to-attributes
+    ```
+
+    <CodeGroup>
+    ```typescript Before
+    import data from './data.json' assert { type: 'json' };
+    ```
+
+    ```typescript After
+    import data from './data.json' with { type: 'json' };
+    ```
+    </CodeGroup>
+
+    Node.js dropped support for import assertions in version 22.0.0, but added support for import attributes in 18.20.0.
+  </Accordion>
+
+  <Accordion title="Migrating chalk to util.styleText">
+    Replace the popular chalk package with Node.js's built-in `util.styleText()`:
+
+    ```bash
+    npx codemod @nodejs/chalk-to-util-styletext
+    ```
+
+    This migration:
+    - Converts chalk API calls to `util.styleText()`
+    - Removes chalk from `package.json` dependencies
+    - Handles chained styles and color combinations
+  </Accordion>
+
+  <Accordion title="Fixing TypeScript import specifiers">
+    Correct import specifiers to comply with Node.js ESM requirements:
+
+    ```bash
+    npx codemod @nodejs/correct-ts-specifiers
+    ```
+
+    <CodeGroup>
+    ```typescript Before
+    import { helper } from './utils';
+    import { Config } from './config';
+    ```
+
+    ```typescript After
+    import { helper } from './utils.js';
+    import { Config } from './config.js';
+    ```
+    </CodeGroup>
+
+    Node.js ESM requires explicit file extensions, even in TypeScript projects.
+  </Accordion>
+</AccordionGroup>
+
+## Running from source
+
+For development or testing, you can run codemods from a local clone of the repository:
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/nodejs/userland-migrations.git
+    cd userland-migrations
+    ```
+  </Step>
+
+  <Step title="Run from your project">
+    Navigate to your project and run the workflow file directly:
+
+    ```bash
+    cd /path/to/your-project
+    npx codemod workflow run -w /path/to/userland-migrations/recipes/<recipe>/workflow.yaml
+    ```
+
+    For example:
+    ```bash
+    npx codemod workflow run -w /path/to/userland-migrations/recipes/util-log-to-console-log/workflow.yaml
+    ```
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="No files were transformed">
+    If the codemod reports no files were transformed:
+
+    - Verify your code actually uses the deprecated API
+    - Check that your files are in the default search paths (`**/*.js`, `**/*.ts`, etc.)
+    - Ensure files aren't in `node_modules/` (excluded by default)
+    - Try running with `--verbose` to see detailed output
+  </Accordion>
+
+  <Accordion title="Some transformations were skipped">
+    Codemods may skip certain patterns if:
+
+    - The code is too complex to safely transform
+    - The API is used in an uncommon way
+    - Manual intervention is required
+
+    Review skipped files and update them manually, referring to the recipe documentation for guidance.
+  </Accordion>
+
+  <Accordion title="Build or tests fail after migration">
+    If your build or tests fail:
+
+    1. Review the git diff carefully
+    2. Check for any edge cases the codemod didn't handle
+    3. Verify that the new API is available in your Node.js version
+    4. If needed, revert with `git reset --hard HEAD~1` and file an issue
+  </Accordion>
+</AccordionGroup>
+
+## Best practices
+
+<CardGroup cols={2}>
+  <Card title="Run one migration at a time" icon="list-check">
+    Don't run multiple migrations simultaneously. Complete, test, and commit each migration before starting the next.
+  </Card>
+
+  <Card title="Review all changes" icon="magnifying-glass">
+    Always review the git diff before committing. Look for unexpected changes or edge cases.
+  </Card>
+
+  <Card title="Test thoroughly" icon="vial">
+    Run your full test suite, including integration tests, after each migration.
+  </Card>
+
+  <Card title="Keep backups" icon="floppy-disk">
+    Even with git, consider keeping a backup of critical files before large migrations.
+  </Card>
+</CardGroup>
+
+## What's next?
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Learn about advanced installation options and configuration
+  </Card>
+
+  <Card title="Browse Recipes" icon="book" href="/recipes/overview">
+    Explore all available migration recipes
+  </Card>
+
+  <Card title="How Codemods Work" icon="gears" href="/concepts/how-codemods-work">
+    Understand the technical details behind codemods
+  </Card>
+
+  <Card title="Contributing" icon="code-pull-request" href="/contributing/overview">
+    Create your own migration recipes
+  </Card>
+</CardGroup>

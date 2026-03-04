@@ -1,0 +1,124 @@
+{
+  "projectType": "general",
+  "projectName": "Node.js Userland Migrations",
+  "projectDescription": "A collection of automated migration recipes (codemods) to handle breaking changes gracefully for Node.js userland code.",
+  "theme": "aspen",
+  "primaryColor": "#aebd57",
+  "lightColor": "#26272c",
+  "darkColor": "#dbdbdd",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Migration Recipes",
+            "pages": [
+              "recipes/overview",
+              "recipes/buffer-atob-btoa",
+              "recipes/chalk-to-util-styletext",
+              "recipes/correct-ts-specifiers",
+              "recipes/create-require-from-path",
+              "recipes/createCredentials-to-createSecureContext",
+              "recipes/crypto-fips-to-getFips",
+              "recipes/crypto-rsa-pss-update",
+              "recipes/dirent-path-to-parent-path",
+              "recipes/fs-access-mode-constants",
+              "recipes/fs-truncate-fd-deprecation",
+              "recipes/http-classes-with-new",
+              "recipes/http-outgoingmessage-headers",
+              "recipes/import-assertions-to-attributes",
+              "recipes/node-url-to-whatwg-url",
+              "recipes/process-assert-to-node-assert",
+              "recipes/process-main-module",
+              "recipes/repl-builtin-modules",
+              "recipes/repl-classes-with-new",
+              "recipes/rmdir",
+              "recipes/slow-buffer-to-buffer-alloc-unsafe-slow",
+              "recipes/timers-deprecations",
+              "recipes/tmpdir-to-tmpdir",
+              "recipes/types-is-native-error",
+              "recipes/util-extend-to-object-assign",
+              "recipes/util-is",
+              "recipes/util-log-to-console-log",
+              "recipes/util-print-to-console-log",
+              "recipes/zlib-bytesread-to-byteswritten"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/how-codemods-work",
+              "concepts/when-to-use",
+              "concepts/safety-best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/overview",
+              "contributing/creating-recipes",
+              "contributing/testing",
+              "contributing/workflow"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "api/overview",
+              "api/ast-grep-utilities",
+              "api/import-require-detection",
+              "api/binding-resolution",
+              "api/package-json-utilities"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "28 automated migration recipes for Node.js breaking changes",
+    "AST-based transformations using ast-grep and jssg API",
+    "Automatic dependency management (removes deprecated packages)",
+    "Support for both CommonJS and ESM module systems",
+    "TypeScript specifier correction for Node.js compliance",
+    "Comprehensive utility library for building custom codemods",
+    "Integration with Codemod Registry and CLI",
+    "Safe transformations with thorough testing"
+  ],
+  "publicApiSurface": [
+    "npx codemod @nodejs/<recipe>",
+    "getModuleDependencies(rootNode, nodeModuleName)",
+    "getNodeImportStatements(rootNode, nodeModuleName)",
+    "getNodeImportCalls(rootNode, nodeModuleName)",
+    "getNodeRequireCalls(rootNode, nodeModuleName)",
+    "resolveBindingPath(node, path)",
+    "removeBinding(node, binding)",
+    "updateBinding(node, {old, new})",
+    "removeDependencies(dependenciesToRemove, options)",
+    "removeLines(sourceCode, ranges)",
+    "getScriptsNode(packageJsonRootNode)",
+    "getNodeJsUsage(packageJsonRootNode)",
+    "detectIndentUnit(source)",
+    "getLineIndent(source, index)",
+    "getShebang(rootNode)",
+    "getScope(node, customParent)",
+    "getDefaultImportIdentifier(importNode)",
+    "getRequireNamespaceIdentifier(requireNode)",
+    "replaceNodeJsArgs(rootNode, argsToValues)",
+    "removeNodeJsArgs(packageJsonRootNode, argsToRemove)"
+  ]
+}
